@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Vladivostok",
+  "schedule": ["before 6am"],
+  "labels": ["dependencies", "renovate"],
+  "dependencyDashboard": true,
+  "osvVulnerabilityAlerts": true,
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    {
+      "description": "Обновления чартов/образов требуют ручной проверки, пока нет CI",
+      "matchManagers": ["flux", "helm-values", "kubernetes"],
+      "automerge": false
+    }
+  ]
+}

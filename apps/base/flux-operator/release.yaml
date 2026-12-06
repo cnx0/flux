@@ -1,0 +1,23 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-operator
+  namespace: flux-system
+spec:
+  interval: 15m
+  timeout: 5m
+  install:
+    remediation:
+      retries: 5
+  upgrade:
+    remediation:
+      retries: 5
+  chartRef:
+    kind: OCIRepository
+    name: flux-operator
+    namespace: flux-system
+  values:
+    web:
+      enabled: true
+      config:
+        baseURL: http://flux.${cluster_name}.${cluster_subdomain}
