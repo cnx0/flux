@@ -7,7 +7,7 @@ resources:
   - ../base/reflector
   - ../base/vm-stack
   - ../base/mikrotik-exporter
-  - ../base/openwebui
+  # - ../base/openwebui
   - ../base/gitlab-runner
   - ../base/n8n
   - ../base/spegel
@@ -26,10 +26,10 @@ patches:
     target:
       kind: HelmRelease
       name: n8n
-  - path: ./openwebui/values.yaml
-    target:
-      kind: HelmRelease
-      name: open-webui
+  # - path: ./openwebui/values.yaml
+  #   target:
+  #     kind: HelmRelease
+  #     name: open-webui
   - path: ./gitlab-runner/values.yaml
     target:
       kind: HelmRelease
